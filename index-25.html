@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCH Lab — Bitcoin Cash Development Laboratory</title>
+<meta name="description" content="An open-source laboratory for the Bitcoin Cash ecosystem. Finished tools, active builds, and experiments the community can test and vote on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="scanline-overlay"></div>
+
+<!-- NAV -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true"><span class="pulse-dot"></span></span>
+      <span class="brand-text">BCH<em>Lab</em></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#vote">Vote</a>
+      <a href="#story">About</a>
+      <a href="#support" class="nav-cta">Support</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow">
+        <span class="led"></span>
+        <span class="mono">LAB STATUS · ACTIVE</span>
+      </div>
+      <h1 class="hero-title">BCH <span class="accent-outline">Lab</span></h1>
+      <p class="hero-subtitle">Building useful tools for the Bitcoin Cash ecosystem.</p>
+      <p class="hero-desc">
+        A place where completed projects, active experiments and future ecosystem tools are showcased.
+        The community can explore, test, and help decide which projects deserve further development.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#vote" class="btn btn-ghost">Vote On Experiments</a>
+        <a href="#support" class="btn btn-outline">Support Development</a>
+      </div>
+
+      <div class="hero-readout mono" aria-hidden="true">
+        <div class="readout-line"><span>node.status</span><span class="readout-val ok">online</span></div>
+        <div class="readout-line"><span>projects.live</span><span class="readout-val" id="statLive">—</span></div>
+        <div class="readout-line"><span>projects.building</span><span class="readout-val" id="statBuilding">—</span></div>
+        <div class="readout-line"><span>signal</span><span class="readout-val"><svg class="signal-svg" viewBox="0 0 220 40" preserveAspectRatio="none"><polyline class="signal-line" points="0,20 10,20 18,8 26,32 34,14 42,26 50,20 60,20 70,8 78,30 86,16 94,24 104,20 114,20 122,10 130,28 138,18 146,22 156,20 166,20 174,6 182,32 190,16 198,22 208,20 220,20"/></svg></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT DASHBOARD -->
+  <section id="projects" class="section projects-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">// 01 — DASHBOARD</span>
+        <h2>Project Dashboard</h2>
+        <p class="section-sub">Every tool in the lab, tagged by where it stands in the build cycle.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by status">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="finished" role="tab" aria-selected="false">Finished</button>
+        <button class="filter-btn" data-filter="production" role="tab" aria-selected="false">Production</button>
+        <button class="filter-btn" data-filter="experimental" role="tab" aria-selected="false">Experimental</button>
+        <div class="filter-search">
+          <input type="text" id="searchInput" placeholder="Search projects…" aria-label="Search projects">
+        </div>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+      <p class="no-results mono" id="noResults" hidden>No projects match that search.</p>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="pipeline" class="section pipeline-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">// 02 — PROCESS</span>
+        <h2>The Lab Pipeline</h2>
+        <p class="section-sub">Not every experiment becomes a finished product. The community helps identify which tools create the most value for Bitcoin Cash.</p>
+      </div>
+
+      <div class="pipeline-track">
+        <div class="pipeline-stage">
+          <div class="stage-num mono">01</div>
+          <div class="stage-body">
+            <h3>Idea</h3>
+            <p>A gap in the ecosystem, or a rough concept worth testing.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-num mono">02</div>
+          <div class="stage-body">
+            <h3>Prototype</h3>
+            <p>Working code, deployed early, rough around the edges.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-num mono">03</div>
+          <div class="stage-body">
+            <h3>Community Testing</h3>
+            <p>Real users, real feedback, real votes on what matters.</p>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-stage">
+          <div class="stage-num mono">04</div>
+          <div class="stage-body">
+            <h3>Full Launch</h3>
+            <p>Hardened, supported, and built into ecosystem infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOTING -->
+  <section id="vote" class="section vote-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow mono">// 03 — COMMUNITY SIGNAL</span>
+        <h2>Vote On Experiments</h2>
+        <p class="section-sub">Should these in-production tools get pushed further? Your vote is stored locally in this browser as a demo signal.</p>
+      </div>
+
+      <div class="vote-grid" id="voteGrid"></div>
+    </div>
+  </section>
+
+  <!-- BUILDER STORY -->
+  <section id="story" class="section story-section">
+    <div class="wrap story-wrap">
+      <span class="eyebrow mono">// 04 — WHY THIS EXISTS</span>
+      <p class="story-lead">
+        BCH Lab exists because ecosystems grow through builders.
+      </p>
+      <p class="story-body">
+        Every tool here started as an idea, became code, and was released for the community to use.
+        Some are finished. Some are still being welded together in public. All of them are open for
+        anyone to try, break, and push feedback on.
+      </p>
+      <p class="story-body">
+        The long-term vision is sustainable development through community support, transparency,
+        and real-world contributions — not a roadmap dictated from the top, but one shaped by the
+        people who actually use these tools.
+      </p>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section id="support" class="section support-section">
+    <div class="wrap support-wrap">
+      <span class="eyebrow mono">// 05 — SUSTAIN THE LAB</span>
+      <h2>Support BCH Development</h2>
+      <p class="support-text">
+        If these tools bring value to Bitcoin Cash, community support helps maintain existing
+        projects and transform successful experiments into long-term ecosystem infrastructure.
+      </p>
+      <div class="support-actions">
+        <a href="#" class="btn btn-primary">Support Development</a>
+        <a href="https://twitter.com/alberdioni8406_" target="_blank" rel="noopener" class="btn btn-outline">Follow Updates</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand brand-footer">
+      <span class="brand-mark" aria-hidden="true"><span class="pulse-dot"></span></span>
+      <span class="brand-text">BCH<em>Lab</em></span>
+    </div>
+    <p class="mono footer-note">open-source · community-tested · built for Bitcoin Cash</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
